@@ -1,0 +1,353 @@
+================================================================================
+Instruction without operands
+================================================================================
+
+ret
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (instruction
+    (mnemonic)))
+
+================================================================================
+Registers and immediates
+================================================================================
+
+mov     w3, w2
+sub     x2, x2, #1
+mov     x5, #0
+movz    w5, 0xFFFF
+mov     x0, BAD_BASE
+add     x10, x10, #-1
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (register))
+  (instruction
+    (mnemonic)
+    (register)
+    (register)
+    (immediate
+      (number)))
+  (instruction
+    (mnemonic)
+    (register)
+    (immediate
+      (number)))
+  (instruction
+    (mnemonic)
+    (register)
+    (number))
+  (instruction
+    (mnemonic)
+    (register)
+    (identifier))
+  (instruction
+    (mnemonic)
+    (register)
+    (register)
+    (immediate
+      (unary_expression
+        (number)))))
+
+================================================================================
+Character immediates
+================================================================================
+
+MAP     #'G', #'C'
+mov     w14, #'\n'
+subs    w3, w3, 'a'
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (instruction
+    (mnemonic)
+    (immediate
+      (char))
+    (immediate
+      (char)))
+  (instruction
+    (mnemonic)
+    (register)
+    (immediate
+      (char)))
+  (instruction
+    (mnemonic)
+    (register)
+    (register)
+    (char)))
+
+================================================================================
+Memory operands
+================================================================================
+
+ldrb    w2, [x1], #1
+ldr     w1, [x7, #-4]!
+ldr     w2, [x4]
+ldr     x8, [x0, x1, lsl #3]
+ldr     w9, [x0, w1, uxtw #2]
+ldrb    w10, [x0, SPANIARD]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (memory
+      (register))
+    (immediate
+      (number)))
+  (instruction
+    (mnemonic)
+    (register)
+    (memory
+      (register)
+      (immediate
+        (unary_expression
+          (number)))
+      (writeback)))
+  (instruction
+    (mnemonic)
+    (register)
+    (memory
+      (register)))
+  (instruction
+    (mnemonic)
+    (register)
+    (memory
+      (register)
+      (register)
+      (shift
+        (shift_operator)
+        (immediate
+          (number)))))
+  (instruction
+    (mnemonic)
+    (register)
+    (memory
+      (register)
+      (register)
+      (extend
+        (extend_operator)
+        (immediate
+          (number)))))
+  (instruction
+    (mnemonic)
+    (register)
+    (memory
+      (register)
+      (identifier))))
+
+================================================================================
+Shifts and extends
+================================================================================
+
+movk    w5, 0x03FF, lsl 16
+add     src, tbl, idx, lsl #5
+add     x0, x1, w2, sxtw
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (number)
+    (shift
+      (shift_operator)
+      (number)))
+  (instruction
+    (mnemonic)
+    (identifier)
+    (identifier)
+    (identifier)
+    (shift
+      (shift_operator)
+      (immediate
+        (number))))
+  (instruction
+    (mnemonic)
+    (register)
+    (register)
+    (register)
+    (extend
+      (extend_operator))))
+
+================================================================================
+Conditions and conditional branches
+================================================================================
+
+csel    w3, w4, w3, eq
+cset    w0, lo
+b.eq    done
+bhs     .bad_digit
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (register)
+    (register)
+    (condition))
+  (instruction
+    (mnemonic)
+    (register)
+    (condition))
+  (instruction
+    (mnemonic)
+    (identifier))
+  (instruction
+    (mnemonic)
+    (identifier)))
+
+================================================================================
+Addresses and relocations
+================================================================================
+
+adrp    x9, methionine
+add     x9, x9, :lo12:methionine
+adrp    x0, msg@PAGE
+add     x0, x0, msg@PAGEOFF
+ldr     x6, =tmptable
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (identifier))
+  (instruction
+    (mnemonic)
+    (register)
+    (register)
+    (relocation
+      (relocation_specifier)
+      (identifier)))
+  (instruction
+    (mnemonic)
+    (register)
+    (symbol_with_suffix
+      (identifier)
+      (relocation_specifier)))
+  (instruction
+    (mnemonic)
+    (register)
+    (register)
+    (symbol_with_suffix
+      (identifier)
+      (relocation_specifier)))
+  (instruction
+    (mnemonic)
+    (register)
+    (literal_pool
+      (identifier))))
+
+================================================================================
+Vector registers
+================================================================================
+
+movi    v0.16b, #0xaa
+ld1     {v0.16b-v3.16b}, [x1]
+cmeq    match1.16b, char_v.16b, letters1_v.16b
+mov     w0, v1.s[1]
+st1     {v0.s, v1.s}[1], [x0]
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (instruction
+    (mnemonic)
+    (vector_register
+      (register)
+      (arrangement))
+    (immediate
+      (number)))
+  (instruction
+    (mnemonic)
+    (register_list
+      (register_range
+        (vector_register
+          (register)
+          (arrangement))
+        (vector_register
+          (register)
+          (arrangement))))
+    (memory
+      (register)))
+  (instruction
+    (mnemonic)
+    (vector_register
+      (identifier)
+      (arrangement))
+    (vector_register
+      (identifier)
+      (arrangement))
+    (vector_register
+      (identifier)
+      (arrangement)))
+  (instruction
+    (mnemonic)
+    (register)
+    (vector_register
+      (register)
+      (arrangement)
+      (number)))
+  (instruction
+    (mnemonic)
+    (register_list
+      (vector_register
+        (register)
+        (arrangement))
+      (vector_register
+        (register)
+        (arrangement))
+      (number))
+    (memory
+      (register))))
+
+================================================================================
+Expressions in immediates
+================================================================================
+
+mov     x0, #(BAD + 4) * 2
+mov     x1, #1 << 3 | 1
+mov     x2, #~0xff
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (immediate
+      (binary_expression
+        (parenthesized_expression
+          (binary_expression
+            (identifier)
+            (number)))
+        (number))))
+  (instruction
+    (mnemonic)
+    (register)
+    (immediate
+      (binary_expression
+        (binary_expression
+          (number)
+          (number))
+        (number))))
+  (instruction
+    (mnemonic)
+    (register)
+    (immediate
+      (unary_expression
+        (number)))))

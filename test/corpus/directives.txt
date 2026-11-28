@@ -1,0 +1,165 @@
+================================================================================
+Section and symbol directives
+================================================================================
+
+.text
+.globl to_rna
+.section .rodata
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (directive_name))
+  (directive
+    (directive_name)
+    (identifier))
+  (directive
+    (directive_name)
+    (identifier)))
+
+================================================================================
+Data directives after labels
+================================================================================
+
+black:  .string "black"
+and:
+        .string "And if one green bottle should accidentally fall,\nThere'll be "
+color_array:
+        .dword black
+        .dword 0
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (label
+    (identifier))
+  (directive
+    (directive_name)
+    (string
+      (string_content)))
+  (label
+    (identifier))
+  (directive
+    (directive_name)
+    (string
+      (string_content)
+      (escape_sequence)
+      (string_content)))
+  (label
+    (identifier))
+  (directive
+    (directive_name)
+    (identifier))
+  (directive
+    (directive_name)
+    (number)))
+
+================================================================================
+Alignment and numeric data
+================================================================================
+
+.balign 8
+.align 3
+periods: .float 0.2408467
+table:  .byte 1, 2, 3
+        .zero   6
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (directive_name)
+    (number))
+  (directive
+    (directive_name)
+    (number))
+  (label
+    (identifier))
+  (directive
+    (directive_name)
+    (float))
+  (label
+    (identifier))
+  (directive
+    (directive_name)
+    (number)
+    (number)
+    (number))
+  (directive
+    (directive_name)
+    (number)))
+
+================================================================================
+Conditional assembly
+================================================================================
+
+.ifdef DARWIN
+        .globl _f
+.else
+        .globl f
+.endif
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive
+    (directive_name)
+    (identifier))
+  (directive
+    (directive_name)
+    (identifier))
+  (directive
+    (directive_name))
+  (directive
+    (directive_name)
+    (identifier))
+  (directive
+    (directive_name)))
+
+================================================================================
+Constants
+================================================================================
+
+.equ BAD_BASE, -1
+.equ UUG, 0x4755
+.set len\@, . - .Lstr\@
+SIZE = 4 * 8
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (symbol_definition
+    (identifier)
+    (unary_expression
+      (number)))
+  (symbol_definition
+    (identifier)
+    (number))
+  (symbol_definition
+    (identifier)
+    (binary_expression
+      (location_counter)
+      (identifier)))
+  (symbol_definition
+    (identifier)
+    (binary_expression
+      (number)
+      (number))))
+
+================================================================================
+Register aliases
+================================================================================
+
+buffer          .req x0
+word32  .req w7
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (register_alias
+    (identifier)
+    (register))
+  (register_alias
+    (identifier)
+    (register)))

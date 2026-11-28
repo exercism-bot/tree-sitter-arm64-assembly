@@ -1,0 +1,155 @@
+================================================================================
+Macro with parameters
+================================================================================
+
+.macro MAP from, to
+        mov     w4, \to
+        cmp     w2, \from
+.endm
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (macro_definition
+    (identifier)
+    (parameters
+      (parameter
+        (identifier))
+      (parameter
+        (identifier)))
+    (block
+      (instruction
+        (mnemonic)
+        (register)
+        (macro_argument
+          (identifier)))
+      (instruction
+        (mnemonic)
+        (register)
+        (macro_argument
+          (identifier))))))
+
+================================================================================
+Macro with space separated parameters and local labels
+================================================================================
+
+.macro copy_until start end
+        b       .Lcheck\@
+.Lcopy\@:
+        strb    w9, [\end], #1
+.Lcheck\@:
+        cbnz    w9, .Lcopy\@
+.endm
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (macro_definition
+    (identifier)
+    (parameters
+      (parameter
+        (identifier))
+      (parameter
+        (identifier)))
+    (block
+      (instruction
+        (mnemonic)
+        (identifier))
+      (label
+        (identifier))
+      (instruction
+        (mnemonic)
+        (register)
+        (memory
+          (macro_argument
+            (identifier)))
+        (immediate
+          (number)))
+      (label
+        (identifier))
+      (instruction
+        (mnemonic)
+        (register)
+        (identifier)))))
+
+================================================================================
+Macro with label names built from arguments
+================================================================================
+
+.macro LOAD str
+.copy_\str:
+        adrp    x9, \str
+        add     x9, x9, :lo12:\str
+.endm
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (macro_definition
+    (identifier)
+    (parameters
+      (parameter
+        (identifier)))
+    (block
+      (label
+        (identifier))
+      (instruction
+        (mnemonic)
+        (register)
+        (macro_argument
+          (identifier)))
+      (instruction
+        (mnemonic)
+        (register)
+        (register)
+        (relocation
+          (relocation_specifier)
+          (macro_argument
+            (identifier)))))))
+
+================================================================================
+Macro without parameters
+================================================================================
+
+.macro      PROLOGUE
+        stp     fp, lr, [sp, #-16]!
+        mov     fp, sp
+.endm
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (macro_definition
+    (identifier)
+    (block
+      (instruction
+        (mnemonic)
+        (register)
+        (register)
+        (memory
+          (register)
+          (immediate
+            (unary_expression
+              (number)))
+          (writeback)))
+      (instruction
+        (mnemonic)
+        (register)
+        (register)))))
+
+================================================================================
+Macro invocations
+================================================================================
+
+        LOAD    x2, million
+        PROLOGUE
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (identifier))
+  (instruction
+    (mnemonic)))

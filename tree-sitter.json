@@ -1,0 +1,40 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "arm64_assembly",
+      "camelcase": "Arm64Assembly",
+      "title": "ARM64 Assembly",
+      "scope": "source.arm64",
+      "file-types": [
+        "s",
+        "S"
+      ],
+      "injection-regex": "^(arm64|aarch64|arm64_assembly)$",
+      "class-name": "TreeSitterArm64Assembly",
+      "highlights": "queries/highlights.scm",
+      "locals": "queries/locals.scm"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "Tree-sitter grammar for ARM64 assembly, used by Exercism's representer",
+    "authors": [
+      {
+        "name": "Exercism"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/exercism/tree-sitter-arm64-assembly"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true
+  }
+}

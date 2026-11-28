@@ -1,0 +1,62 @@
+================================================================================
+Block comments
+================================================================================
+
+/* extern void to_rna(char *buffer, const char *dna); */
+        ldrb    w2, [x1], #1            /* load byte, with post-increment */
+        add     x10, x10, #-1           /* decrement destination pointer, in case
+                                         we later need to append proteins */
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (instruction
+    (mnemonic)
+    (register)
+    (memory
+      (register))
+    (immediate
+      (number)))
+  (comment)
+  (instruction
+    (mnemonic)
+    (register)
+    (register)
+    (immediate
+      (unary_expression
+        (number))))
+  (comment))
+
+================================================================================
+Line comments
+================================================================================
+
+// whole line
+        mov     w1, 0   // trailing
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (instruction
+    (mnemonic)
+    (register)
+    (number))
+  (comment))
+
+================================================================================
+Hash comments at the start of a line
+================================================================================
+
+# | Register | Usage |
+    # indented
+        ret
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (line_comment)
+  (line_comment)
+  (instruction
+    (mnemonic)))

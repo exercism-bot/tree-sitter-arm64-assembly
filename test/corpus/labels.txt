@@ -1,0 +1,68 @@
+================================================================================
+Labels
+================================================================================
+
+to_rna:
+.read:
+.Lloop:
+.1$:
+loop: b loop
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (label
+    (identifier))
+  (label
+    (identifier))
+  (label
+    (identifier))
+  (label
+    (identifier))
+  (label
+    (identifier))
+  (instruction
+    (mnemonic)
+    (identifier)))
+
+================================================================================
+Local numeric labels
+================================================================================
+
+1:      cbz     x0, 2f
+        b       1b
+2:      ret
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (label
+    (local_label))
+  (instruction
+    (mnemonic)
+    (register)
+    (local_label_reference))
+  (instruction
+    (mnemonic)
+    (local_label_reference))
+  (label
+    (local_label))
+  (instruction
+    (mnemonic)))
+
+================================================================================
+Statements separated by semicolons
+================================================================================
+
+mov x0, #1 ; ret
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (instruction
+    (mnemonic)
+    (register)
+    (immediate
+      (number)))
+  (instruction
+    (mnemonic)))
